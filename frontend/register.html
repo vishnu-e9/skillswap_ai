@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | SkillSwap AI</title>
+
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left Panel -->
+
+    <div class="left-panel">
+
+        <h1>🚀 Join SkillSwap AI</h1>
+
+        <p>
+            Create your account and start learning from
+            skilled people around the world.
+        </p>
+
+    </div>
+
+    <!-- Right Panel -->
+
+    <div class="right-panel">
+
+        <form class="register-form" id="registerForm">
+
+            <h2>Create Account</h2>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Create password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+            </div>
+
+            <div class="input-group">
+                <label>College Name</label>
+                <input type="text" id="college" placeholder="Enter your college name">
+            </div>
+
+            <div class="input-group">
+                <label>Branch</label>
+                <input type="text" id="branch" placeholder="CSE / ECE / IT">
+            </div>
+
+            <div class="input-group">
+                <label>Year of Study</label>
+                <select id="year">
+                    <option value="">Select Year</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Skills You Can Teach</label>
+                <input type="text" id="teachSkills" placeholder="Java, Python, UI Design">
+            </div>
+
+            <div class="input-group">
+                <label>Skills You Want to Learn</label>
+                <input type="text" id="learnSkills" placeholder="React, AI, AWS">
+            </div>
+
+            <div class="input-group">
+                <label>Short Bio</label>
+                <textarea id="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+            <p style="text-align:center; margin-top:20px;">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

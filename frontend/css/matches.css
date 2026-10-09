@@ -1,0 +1,151 @@
+/* ===========================
+   MATCHES PAGE
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#F5F7FB;
+    color:#1E293B;
+}
+
+/* Container */
+
+.matches-container{
+    max-width:1300px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.matches-container h1{
+    text-align:center;
+    color:#6C63FF;
+    margin-bottom:10px;
+    font-size:40px;
+}
+
+.matches-container p{
+    text-align:center;
+    color:#64748B;
+    margin-bottom:30px;
+}
+
+/* Search */
+
+.search-box{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:40px;
+}
+
+.search-box input{
+    width:400px;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.search-box input:focus{
+    border-color:#6C63FF;
+}
+
+.search-box button{
+    background:#6C63FF;
+    color:white;
+    border:none;
+    padding:14px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:#4F46E5;
+}
+
+/* Grid */
+
+.match-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+/* Card */
+
+.match-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.match-card:hover{
+    transform:translateY(-8px);
+}
+
+.match-card img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #6C63FF;
+    margin-bottom:20px;
+}
+
+.match-card h2{
+    margin-bottom:15px;
+    color:#1E293B;
+}
+
+.match-card p{
+    margin:10px 0;
+    color:#64748B;
+}
+
+/* Buttons */
+
+.match-card button{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#6C63FF;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.match-card button:hover{
+    background:#4F46E5;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.search-box{
+    flex-direction:column;
+}
+
+.search-box input{
+    width:100%;
+}
+
+.matches-container h1{
+    font-size:30px;
+}
+
+}

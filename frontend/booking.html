@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Session | SkillSwap AI</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="booking-container">
+
+    <div class="booking-card">
+
+        <h1>📅 Book a Skill Session</h1>
+
+        <p>Schedule your learning session with your mentor.</p>
+
+        <form id="bookingForm">
+
+            <div class="input-group">
+
+                <label>Mentor Name</label>
+
+                <input type="text" placeholder="Enter mentor name">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Skill</label>
+
+                <select>
+                    <option>Select Skill</option>
+                    <option>Java</option>
+                    <option>Python</option>
+                    <option>HTML & CSS</option>
+                    <option>JavaScript</option>
+                    <option>React</option>
+                    <option>UI/UX Design</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Date</label>
+
+                <input type="date">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Time</label>
+
+                <input type="time">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Session Mode</label>
+
+                <select>
+                    <option>Online</option>
+                    <option>Offline</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Duration</label>
+
+                <select>
+                    <option>30 Minutes</option>
+                    <option>1 Hour</option>
+                    <option>2 Hours</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Additional Notes</label>
+
+                <textarea rows="4" placeholder="Write any notes..."></textarea>
+
+            </div>
+
+            <button type="submit">
+
+                Book Session
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/booking.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <h2 id="wish"></h2>
+
+    <p>
+        May your special day be filled with happiness,
+        laughter, love, and countless beautiful memories.
+        Wishing you success, good health, and endless joy!
+        🎂🎈🎁🎊
+    </p>
+
+    <button onclick="window.location.href='index.html'">
+        Back
+    </button>
+
+</div>
+
+<script>
+let name = localStorage.getItem("birthdayName");
+
+document.getElementById("wish").innerHTML =
+"Happy Birthday <span style='color:#ff4081'>" +
+name +
+"</span>! 🎂🎉";
+</script>
+
+</body>
+</html>

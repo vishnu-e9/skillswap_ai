@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | SkillSwap AI</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>SkillSwap AI</h2>
+
+        <ul>
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="profile.html">👤 Profile</a></li>
+            <li><a href="matches.html">🤝 Matches</a></li>
+            <li><a href="booking.html">📅 Booking</a></li>
+            <li><a href="#">💬 Chat</a></li>
+            <li><a href="#">⚙ Settings</a></li>
+            <li><a href="login.html">🚪 Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <div class="topbar">
+            <h1>My Profile</h1>
+        </div>
+
+        <div class="profile-card">
+
+            <img
+                id="profileImage"
+                src="images/profile.png"
+                alt="Profile Picture"
+                width="150">
+
+            <br><br>
+
+            <input
+                type="file"
+                id="imageUpload"
+                accept="image/*">
+
+            <br><br>
+
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Full Name">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address">
+
+            <input
+                type="text"
+                id="phone"
+                placeholder="Phone Number">
+
+            <input
+                type="text"
+                id="college"
+                placeholder="College Name">
+
+            <input
+                type="text"
+                id="branch"
+                placeholder="Branch">
+
+            <button id="saveProfile">
+                Save Changes
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/profile.js"></script>
+
+</body>
+</html>

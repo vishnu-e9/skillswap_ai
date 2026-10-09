@@ -1,0 +1,243 @@
+/* ==========================
+   BOOKING PAGE
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#F5F7FB;
+
+    color:#1E293B;
+
+}
+
+/* Container */
+
+.booking-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+    padding:40px;
+
+}
+
+/* Card */
+
+.booking-card{
+
+    width:700px;
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.booking-card h1{
+
+    text-align:center;
+
+    color:#6C63FF;
+
+    margin-bottom:10px;
+
+}
+
+.booking-card p{
+
+    text-align:center;
+
+    color:#64748B;
+
+    margin-bottom:30px;
+
+}
+
+/* Form */
+
+.input-group{
+
+    margin-bottom:20px;
+
+}
+
+.input-group label{
+
+    display:block;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+
+    border-color:#6C63FF;
+
+}
+
+/* Two-column layout */
+
+.row{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.row .input-group{
+
+    flex:1;
+
+}
+
+/* Button */
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#6C63FF;
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#4F46E5;
+
+}
+
+/* Success Message */
+
+.success-message{
+
+    display:none;
+
+    margin-top:20px;
+
+    padding:15px;
+
+    background:#D1FAE5;
+
+    color:#065F46;
+
+    border-radius:10px;
+
+    text-align:center;
+
+}
+
+/* Booking Summary */
+
+.summary{
+
+    margin-top:30px;
+
+    padding:20px;
+
+    background:#EEF2FF;
+
+    border-radius:15px;
+
+}
+
+.summary h3{
+
+    color:#4F46E5;
+
+    margin-bottom:15px;
+
+}
+
+.summary p{
+
+    text-align:left;
+
+    margin:8px 0;
+
+    color:#334155;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.booking-card{
+
+    width:100%;
+
+    padding:25px;
+
+}
+
+.row{
+
+    flex-direction:column;
+
+}
+
+.booking-card h1{
+
+    font-size:28px;
+
+}
+
+}

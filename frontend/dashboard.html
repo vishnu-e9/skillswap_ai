@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SkillSwap AI</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>SkillSwap AI</h2>
+
+        <ul>
+
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+
+            <li><a href="profile.html">👤 Profile</a></li>
+
+            <li><a href="matches.html">🤝 Matches</a></li>
+
+            <li><a href="booking.html">📅 Booking</a></li>
+
+            <li><a href="#">💬 Chat</a></li>
+
+            <li><a href="#">⚙ Settings</a></li>
+
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+
+            <h2 id="welcomeUser">Welcome 👋</h2>
+
+        </div>
+
+        <!-- Statistics -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Bookings</h3>
+                <h1 id="totalBookings">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Skills</h3>
+                <h1 id="totalSkills">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Credits</h3>
+                <h1 id="credits">0</h1>
+            </div>
+
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+
+            <h2>Recent Activity</h2>
+
+            <p>No recent activity available.</p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
