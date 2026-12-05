@@ -2,117 +2,223 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Book Session | SkillSwap AI</title>
-    <link rel="stylesheet" href="css/style.css">
 
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/booking.css">
     <link rel="stylesheet" href="css/responsive.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
 
-<div class="booking-container">
+<div class="container">
 
-    <div class="booking-card">
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-        <h1>📅 Book a Skill Session</h1>
+        <a href="dashboard.html" class="sidebar-logo">
+            <div class="logo-icon-box">⚡</div>
+            <div class="logo-text-box">
+                <h2>SkillSwap</h2>
+                <span class="ai-tag">AI Powered</span>
+            </div>
+        </a>
 
-        <p>Schedule your learning session with your mentor.</p>
+        <div class="sidebar-menu-label">Navigation</div>
 
-        <form id="bookingForm">
+        <ul>
+            <li>
+                <a href="dashboard.html">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="matches.html">
+                    <span class="nav-icon">🤝</span>
+                    <span>AI Matches</span>
+                </a>
+            </li>
+            <li>
+                <a href="profile.html">
+                    <span class="nav-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="booking.html" class="active">
+                    <span class="nav-icon">📅</span>
+                    <span>Book Session</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html">
+                    <span class="nav-icon">🌐</span>
+                    <span>Home Page</span>
+                </a>
+            </li>
+        </ul>
 
-            <div class="input-group">
+        <div class="sidebar-footer">
+            <div class="sidebar-user-card">
+                <img
+                    id="sidebarAvatar"
+                    src="images/profile.png"
+                    alt="User"
+                    class="sidebar-user-avatar"
+                    onerror="this.src='https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff'">
+                <div class="sidebar-user-info">
+                    <div id="sidebarUserName" class="sidebar-user-name">Member</div>
+                    <div class="sidebar-user-role">Student Peer</div>
+                </div>
+                <button onclick="logout()" class="sidebar-logout-btn" title="Sign Out">
+                    🚪
+                </button>
+            </div>
+        </div>
 
-                <label>Mentor Name</label>
+    </aside>
 
-                <input type="text" placeholder="Enter mentor name">
+    <!-- Main Content -->
+    <main class="main">
 
+        <div class="topbar">
+            <div class="topbar-left">
+                <h2>📅 Book a Skill Session</h2>
+                <p>Schedule your 1-on-1 peer exchange or mentoring slot</p>
+            </div>
+            <div class="topbar-right">
+                <a href="matches.html" class="btn-outline">
+                    ← Back to Matches
+                </a>
+            </div>
+        </div>
+
+        <div class="booking-layout-grid">
+
+            <!-- Booking Form Card -->
+            <div class="booking-form-card">
+                <div class="booking-card-header">
+                    <h3>Session Details</h3>
+                    <p style="font-size:13px; color:var(--text-secondary); margin-top:2px;">
+                        Coordinate a peer time to learn and swap knowledge without monetary cost.
+                    </p>
+                </div>
+
+                <form id="bookingForm">
+
+                    <div class="input-group">
+                        <label for="mentor" class="form-label">Partner / Mentor Name *</label>
+                        <input type="text" id="mentor" placeholder="e.g., Priya Sharma" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="skill" class="form-label">Skill to Learn / Exchange *</label>
+                        <select id="skill" required>
+                            <option value="">Select a skill topic</option>
+                            <option value="React">React.js & Frontend Development</option>
+                            <option value="Python">Python Programming</option>
+                            <option value="Machine Learning">Machine Learning & AI</option>
+                            <option value="Data Science">Data Science & Analytics</option>
+                            <option value="JavaScript">JavaScript & Modern Web</option>
+                            <option value="UI/UX Design">UI/UX & Figma Design</option>
+                            <option value="Cloud Computing">Cloud Computing & DevOps (AWS/Docker)</option>
+                            <option value="Java">Java & Spring Boot</option>
+                            <option value="Other">Other / Custom Topic</option>
+                        </select>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label for="date" class="form-label">Session Date *</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="time" class="form-label">Session Time *</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label for="mode" class="form-label">Session Mode *</label>
+                            <select id="mode" required>
+                                <option value="">Select Mode</option>
+                                <option value="Online">Online (Google Meet / Zoom)</option>
+                                <option value="Offline">Offline / Campus Meetup</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="duration" class="form-label">Duration *</label>
+                            <select id="duration" required>
+                                <option value="">Select Duration</option>
+                                <option value="30 Minutes">30 Minutes (Quick Review)</option>
+                                <option value="1 Hour" selected>1 Hour (Standard Session)</option>
+                                <option value="2 Hours">2 Hours (Deep Dive)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="notes" class="form-label">Agenda / Specific Questions</label>
+                        <textarea id="notes" rows="3" placeholder="Share specific topics, GitHub repos, or questions you would like to cover..."></textarea>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <button type="submit" id="submitBookingBtn" class="btn-primary" style="width:100%; justify-content:center; padding:14px;">
+                            ✨ Confirm & Schedule Session
+                        </button>
+                    </div>
+
+                </form>
             </div>
 
-            <div class="input-group">
+            <!-- Booking Info Card -->
+            <div class="booking-guide-card">
+                <div class="guide-badge">💡 How It Works</div>
+                <h4>SkillSwap Rules</h4>
+                <ul class="guide-list">
+                    <li>
+                        <span class="guide-num">1</span>
+                        <div>
+                            <strong>No Money Involved</strong>
+                            <p>You exchange time and knowledge using Skill Credits.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="guide-num">2</span>
+                        <div>
+                            <strong>Collaborative Learning</strong>
+                            <p>Prepare questions in advance to make the most of your session.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="guide-num">3</span>
+                        <div>
+                            <strong>Earn While You Learn</strong>
+                            <p>Completing sessions grants credits and unlocks top mentor badges.</p>
+                        </div>
+                    </li>
+                </ul>
 
-                <label>Skill</label>
-
-                <select>
-                    <option>Select Skill</option>
-                    <option>Java</option>
-                    <option>Python</option>
-                    <option>HTML & CSS</option>
-                    <option>JavaScript</option>
-                    <option>React</option>
-                    <option>UI/UX Design</option>
-                </select>
-
+                <div class="credits-card-box">
+                    <div style="font-size:12px; color:#A5B4FC; text-transform:uppercase; font-weight:700;">Your Wallet</div>
+                    <div style="font-size:28px; font-weight:800; color:#FFFFFF; margin:4px 0;">120 Credits</div>
+                    <div style="font-size:12px; color:#C7D2FE;">Cost: 0 Credits (Free peer exchange)</div>
+                </div>
             </div>
 
-            <div class="input-group">
+        </div>
 
-                <label>Date</label>
-
-                <input type="date">
-
-            </div>
-
-            <div class="input-group">
-
-                <label>Time</label>
-
-                <input type="time">
-
-            </div>
-
-            <div class="input-group">
-
-                <label>Session Mode</label>
-
-                <select>
-                    <option>Online</option>
-                    <option>Offline</option>
-                </select>
-
-            </div>
-
-            <div class="input-group">
-
-                <label>Duration</label>
-
-                <select>
-                    <option>30 Minutes</option>
-                    <option>1 Hour</option>
-                    <option>2 Hours</option>
-                </select>
-
-            </div>
-
-            <div class="input-group">
-
-                <label>Additional Notes</label>
-
-                <textarea rows="4" placeholder="Write any notes..."></textarea>
-
-            </div>
-
-            <button type="submit">
-
-                Book Session
-
-            </button>
-
-        </form>
-
-    </div>
+    </main>
 
 </div>
 
 <script src="js/booking.js"></script>
 
 </body>
-
 </html>

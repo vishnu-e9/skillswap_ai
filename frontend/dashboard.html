@@ -17,25 +17,66 @@
     <!-- Sidebar -->
     <aside class="sidebar">
 
-        <h2>SkillSwap AI</h2>
+        <a href="dashboard.html" class="sidebar-logo">
+            <div class="logo-icon-box">⚡</div>
+            <div class="logo-text-box">
+                <h2>SkillSwap</h2>
+                <span class="ai-tag">AI Powered</span>
+            </div>
+        </a>
+
+        <div class="sidebar-menu-label">Navigation</div>
 
         <ul>
-
-            <li><a href="dashboard.html">🏠 Dashboard</a></li>
-
-            <li><a href="profile.html">👤 Profile</a></li>
-
-            <li><a href="matches.html">🤝 Matches</a></li>
-
-            <li><a href="booking.html">📅 Booking</a></li>
-
-            <li><a href="#">💬 Chat</a></li>
-
-            <li><a href="#">⚙ Settings</a></li>
-
-            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
-
+            <li>
+                <a href="dashboard.html" class="active">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="matches.html">
+                    <span class="nav-icon">🤝</span>
+                    <span>AI Matches</span>
+                </a>
+            </li>
+            <li>
+                <a href="profile.html">
+                    <span class="nav-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="booking.html">
+                    <span class="nav-icon">📅</span>
+                    <span>Book Session</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html">
+                    <span class="nav-icon">🌐</span>
+                    <span>Home Page</span>
+                </a>
+            </li>
         </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user-card">
+                <img
+                    id="sidebarAvatar"
+                    src="images/profile.png"
+                    alt="User"
+                    class="sidebar-user-avatar"
+                    onerror="this.src='https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff'">
+                <div class="sidebar-user-info">
+                    <div id="sidebarUserName" class="sidebar-user-name">Loading...</div>
+                    <div class="sidebar-user-role">Peer Member</div>
+                </div>
+                <button onclick="logout()" class="sidebar-logout-btn" title="Sign Out">
+                    🚪
+                </button>
+            </div>
+        </div>
 
     </aside>
 
@@ -44,37 +85,150 @@
 
         <!-- Top Bar -->
         <div class="topbar">
+            <div class="topbar-left">
+                <h2 id="welcomeUser">Welcome back 👋</h2>
+                <p>Track your peer learning progress and AI matching partners</p>
+            </div>
 
-            <h2 id="welcomeUser">Welcome 👋</h2>
-
+            <div class="topbar-right">
+                <div class="badge-ai-live">
+                    <span class="pulse-dot"></span>
+                    <span>Sentence Transformer Matcher Active</span>
+                </div>
+                <a href="matches.html" class="btn-primary">
+                    🔍 Find Partners
+                </a>
+            </div>
         </div>
 
-        <!-- Statistics -->
+        <!-- Dashboard Hero Banner -->
+        <div class="dash-hero">
+            <div class="dash-hero-content">
+                <div class="dash-hero-pill">✨ Next-Generation Peer Skill Exchange</div>
+                <h1>Ready to learn something new today?</h1>
+                <p>Connect with student mentors and peers who teach what you want to learn, and share what you already know in return.</p>
+                <div class="dash-hero-actions">
+                    <a href="matches.html" class="btn-primary" style="background:#FFFFFF; color:#312E81;">
+                        🤝 Explore Matches
+                    </a>
+                    <a href="profile.html" class="btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.3);">
+                        ✏️ Edit Skills
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Grid -->
         <div class="cards">
 
             <div class="card">
+                <div class="stat-card-header">
+                    <div class="stat-card-icon blue">📅</div>
+                    <span class="stat-trend up">Active</span>
+                </div>
                 <h3>Bookings</h3>
                 <h1 id="totalBookings">0</h1>
             </div>
 
             <div class="card">
-                <h3>Skills</h3>
+                <div class="stat-card-header">
+                    <div class="stat-card-icon green">🎓</div>
+                    <span class="stat-trend up">Profile</span>
+                </div>
+                <h3>Total Skills</h3>
                 <h1 id="totalSkills">0</h1>
             </div>
 
             <div class="card">
-                <h3>Credits</h3>
-                <h1 id="credits">0</h1>
+                <div class="stat-card-header">
+                    <div class="stat-card-icon purple">⚡</div>
+                    <span class="stat-trend up">Reward</span>
+                </div>
+                <h3>Skill Credits</h3>
+                <h1 id="credits">120</h1>
+            </div>
+
+            <div class="card">
+                <div class="stat-card-header">
+                    <div class="stat-card-icon orange">🤖</div>
+                    <span class="stat-trend up">AI Model</span>
+                </div>
+                <h3>Match Engine</h3>
+                <h1 style="font-size:22px; margin-top:8px;">MiniLM-L6</h1>
             </div>
 
         </div>
 
-        <!-- Recent Activity -->
-        <div class="card">
+        <!-- 2-Column Dashboard Layout -->
+        <div class="dash-layout-grid">
 
-            <h2>Recent Activity</h2>
+            <!-- Recent Activity Panel -->
+            <div class="dash-panel">
+                <div class="dash-panel-header">
+                    <h2>📋 Recent Learning Activity</h2>
+                    <a href="booking.html">Schedule New +</a>
+                </div>
 
-            <p>No recent activity available.</p>
+                <div class="activity-list" id="activityList">
+                    <div class="activity-item">
+                        <div class="activity-icon">🤝</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Profile Connected to AI Matcher</div>
+                            <div class="activity-meta">Semantic embeddings active for bidirectional peer matching</div>
+                        </div>
+                        <span class="activity-tag completed">Live</span>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">📅</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Skill-Swap Session Booking</div>
+                            <div class="activity-meta">Book direct collaborative peer learning slots</div>
+                        </div>
+                        <span class="activity-tag scheduled">Ready</span>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">⚡</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Welcome Credits Awarded</div>
+                            <div class="activity-meta">120 complimentary SkillSwap credits in your wallet</div>
+                        </div>
+                        <span class="activity-tag completed">Credited</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Panel -->
+            <div class="dash-panel">
+                <div class="dash-panel-header">
+                    <h2>⚡ Quick Actions</h2>
+                </div>
+
+                <a href="matches.html" class="quick-action-btn">
+                    <span class="quick-action-icon">🎯</span>
+                    <div>
+                        <div>Find AI Matches</div>
+                        <small style="color:#64748B;">Semantic skill search</small>
+                    </div>
+                </a>
+
+                <a href="profile.html" class="quick-action-btn">
+                    <span class="quick-action-icon">📝</span>
+                    <div>
+                        <div>Update My Skills</div>
+                        <small style="color:#64748B;">Add teach & learn goals</small>
+                    </div>
+                </a>
+
+                <a href="booking.html" class="quick-action-btn">
+                    <span class="quick-action-icon">📆</span>
+                    <div>
+                        <div>Book a Session</div>
+                        <small style="color:#64748B;">Set date and time</small>
+                    </div>
+                </a>
+            </div>
 
         </div>
 
@@ -85,5 +239,4 @@
 <script src="js/dashboard.js"></script>
 
 </body>
-
 </html>

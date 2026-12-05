@@ -4,199 +4,237 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillSwap AI</title>
+    <title>SkillSwap AI — Next-Gen Peer Skill Exchange</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <!-- ================= NAVBAR ================= -->
-
 <header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-badge">⚡</div>
+            <h2>SkillSwap <span>AI</span></h2>
+        </a>
 
-<nav class="navbar">
-
-<div class="logo">
-<h2>SkillSwap AI</h2>
-</div>
-
-<ul class="nav-links">
-
-<li><a href="#home">Home</a></li>
-
-<li><a href="#features">Features</a></li>
-
-<li><a href="#categories">Categories</a></li>
-
-<li><a href="#about">About</a></li>
-
-<li><a href="login.html">Login</a></li>
-
-<li>
-<a href="register.html" class="register-btn">
-Join Now
-</a>
-</li>
-
-</ul>
-
-</nav>
-
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#categories">Skills</a></li>
+            <li><a href="login.html" id="loginBtn">Sign In</a></li>
+            <li>
+                <a href="register.html" class="register-btn">
+                    Join for Free →
+                </a>
+            </li>
+        </ul>
+    </nav>
 </header>
 
 <!-- ================= HERO ================= -->
-
 <section id="home" class="hero">
 
-<div class="hero-left">
+    <div class="hero-left">
+        <div class="hero-pill">
+            <span class="dot"></span>
+            <span>Sentence Transformers Semantic Matching Active</span>
+        </div>
 
-<h1>
-Learn Skills.<br>
-Teach Skills.<br>
-Grow Together.
-</h1>
+        <h1>
+            Learn Skills.<br>
+            Teach Skills.<br>
+            <span class="gradient-text">Grow Together.</span>
+        </h1>
 
-<p>
+        <p>
+            Exchange skills instead of money. Connect with peers through deep semantic AI matching that understands your goals—even when you describe them in different words.
+        </p>
 
-Exchange knowledge instead of money.
+        <div class="hero-cta-group">
+            <button id="getStarted">
+                🚀 Start Swapping Free
+            </button>
+            <a href="matches.html" class="btn-secondary-hero">
+                🔍 Explore AI Matches
+            </a>
+        </div>
 
-Learn from experts and earn Skill Credits
-by teaching others.
+        <div class="hero-stats-row">
+            <div class="stat-item">
+                <strong>100%</strong>
+                <span>Free Peer Exchange</span>
+            </div>
+            <div class="stat-item">
+                <strong>0.85+</strong>
+                <span>Avg. Match Quality</span>
+            </div>
+            <div class="stat-item">
+                <strong>120</strong>
+                <span>Starter Credits</span>
+            </div>
+        </div>
+    </div>
 
-</p>
+    <!-- Hero Right: Live Interactive Card Mockup -->
+    <div class="hero-mockup-wrapper">
+        <div class="match-preview-card">
+            <div class="preview-badge-top">
+                <span class="ai-engine-tag">⚡ Semantic AI Match</span>
+                <span style="font-size:12px; color:#64748B; font-weight:600;">Bidirectional Pair</span>
+            </div>
 
-<button id="getStarted">
-Start Learning
-</button>
+            <div class="match-user-preview">
+                <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+                    alt="Priya S."
+                    class="match-user-avatar"
+                    onerror="this.src='https://ui-avatars.com/api/?name=Priya+Sharma&background=4F46E5&color=fff'">
+                <div>
+                    <h3 style="font-size:17px; font-weight:800; color:#0F172A;">Priya Sharma</h3>
+                    <p style="font-size:13px; color:#64748B;">🏛️ Stanford University • CS</p>
+                </div>
+                <div class="match-score-circle">
+                    <span class="pct">96%</span>
+                    <span class="txt">Match</span>
+                </div>
+            </div>
 
-<a href="#categories">
-<button>
-Explore Skills
-</button>
-</a>
+            <div class="preview-skill-box">
+                <div class="preview-skill-label">🎓 Can Teach You</div>
+                <span class="preview-pill">React.js</span>
+                <span class="preview-pill">Next.js & Frontend</span>
+            </div>
 
-</div>
+            <div class="preview-skill-box green">
+                <div class="preview-skill-label" style="color:#047857;">📚 Wants to Learn From You</div>
+                <span class="preview-pill green">Python AI</span>
+                <span class="preview-pill green">Machine Learning</span>
+            </div>
 
-<div class="hero-right">
-
-<div class="feature-card">
-
-<h2>AI Matching</h2>
-
-<p>Find mentors instantly.</p>
-
-</div>
-
-<div class="feature-card">
-
-<h2>Skill Credits</h2>
-
-<p>Teach to earn credits.</p>
-
-</div>
-
-<div class="feature-card">
-
-<h2>Community</h2>
-
-<p>Connect worldwide.</p>
-
-</div>
-
-</div>
+            <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:12px; font-weight:700; color:#4F46E5;">🔄 94% Swap Compatibility</span>
+                <a href="register.html" style="font-size:13px; font-weight:700; color:#4F46E5; text-decoration:none;">Connect Now →</a>
+            </div>
+        </div>
+    </div>
 
 </section>
 
 <!-- ================= FEATURES ================= -->
-
 <section id="features">
 
-<h1>Features</h1>
+    <div class="section-header">
+        <span class="section-pill">Why SkillSwap AI</span>
+        <h2>Built for Collaborative Student Learning</h2>
+    </div>
 
-<div class="cards">
+    <div class="features-grid">
 
-<div class="feature-card">
-<h2>AI Matching</h2>
-<p>Find the best mentor automatically.</p>
-</div>
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background:#EEF2FF; color:#4F46E5;">🤖</div>
+            <h3>AI Semantic Matching</h3>
+            <p>Our Sentence Transformers engine understands that "React" matches "frontend development", finding the best mentors automatically.</p>
+        </div>
 
-<div class="feature-card">
-<h2>Video Sessions</h2>
-<p>Book live learning sessions.</p>
-</div>
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background:#ECFDF5; color:#059669;">🔄</div>
+            <h3>Bidirectional Swapping</h3>
+            <p>Both learners benefit equally. We compute mutual compatibility so you learn while helping your partner grow in return.</p>
+        </div>
 
-<div class="feature-card">
-<h2>Skill Credits</h2>
-<p>Earn credits by teaching.</p>
-</div>
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background:#FFFBEB; color:#D97706;">⚡</div>
+            <h3>Skill Credits Economy</h3>
+            <p>Teach sessions to earn skill credits. Use your credits to book sessions with top mentors without spending real money.</p>
+        </div>
 
-<div class="feature-card">
-<h2>Certificates</h2>
-<p>Receive certificates after completion.</p>
-</div>
+        <div class="feature-card">
+            <div class="feature-icon-box" style="background:#F5F3FF; color:#7C3AED;">📅</div>
+            <h3>Session Scheduling</h3>
+            <p>Easily schedule 1-on-1 video or in-person peer learning sessions with automatic confirmation and agenda tracking.</p>
+        </div>
 
-</div>
+    </div>
 
 </section>
 
-<!-- ================= CATEGORIES ================= -->
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how-it-works" class="how-it-works-section">
+    <div class="how-container">
+        <div class="section-header" style="color:#FFFFFF;">
+            <span class="section-pill" style="background:rgba(255,255,255,0.15); color:#A5B4FC;">Simple Workflow</span>
+            <h2 style="color:#FFFFFF;">How SkillSwap AI Works</h2>
+        </div>
 
+        <div class="how-steps-grid">
+            <div class="how-step-card">
+                <div class="how-step-num">1</div>
+                <h3>List Your Skills</h3>
+                <p>Tell the system what you can teach (e.g. Python, UI Design) and what you are eager to learn (e.g. React, AWS).</p>
+            </div>
+
+            <div class="how-step-card">
+                <div class="how-step-num">2</div>
+                <h3>AI Finds Your Partner</h3>
+                <p>Our neural model embeds your skills into high-dimensional vectors and ranks compatible learning partners by similarity.</p>
+            </div>
+
+            <div class="how-step-card">
+                <div class="how-step-num">3</div>
+                <h3>Book & Swap Knowledge</h3>
+                <p>Schedule a 1-on-1 collaborative session, exchange skills, and earn Skill Credits for teaching.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= POPULAR CATEGORIES ================= -->
 <section id="categories">
 
-<h1>Popular Categories</h1>
+    <div class="section-header">
+        <span class="section-pill">Trending Topics</span>
+        <h2>Explore Skills Exchanged on Campus</h2>
+    </div>
 
-<div class="cards">
-
-<div class="feature-card">💻 Web Development</div>
-
-<div class="feature-card">📱 App Development</div>
-
-<div class="feature-card">🤖 Artificial Intelligence</div>
-
-<div class="feature-card">☁ AWS Cloud</div>
-
-<div class="feature-card">🎨 UI/UX Design</div>
-
-<div class="feature-card">📊 Data Science</div>
-
-</div>
-
-</section>
-
-<!-- ================= ABOUT ================= -->
-
-<section id="about">
-
-<h1>About SkillSwap AI</h1>
-
-<p>
-
-    
-SkillSwap AI is an AI-powered learning platform
-where learners teach skills, earn credits,
-and use those credits to learn from others.
-
-Our mission is to make quality education
-accessible through collaborative learning.
-
-</p>
+    <div class="category-chips-grid">
+        <div class="category-chip">💻 Web Development (React / Node)</div>
+        <div class="category-chip">🤖 Machine Learning & PyTorch</div>
+        <div class="category-chip">🎨 UI/UX & Figma Design</div>
+        <div class="category-chip">📱 Mobile Apps (Flutter & React Native)</div>
+        <div class="category-chip">☁️ AWS Cloud & DevOps</div>
+        <div class="category-chip">📊 Data Science & Python</div>
+        <div class="category-chip">🔒 Cybersecurity & Networks</div>
+        <div class="category-chip">☕ Java & System Design</div>
+    </div>
 
 </section>
 
 <!-- ================= FOOTER ================= -->
-
 <footer>
+    <div class="footer-container">
+        <div class="logo">
+            <div class="logo-badge">⚡</div>
+            <h2 style="color:#FFFFFF;">SkillSwap <span style="color:#6366F1;">AI</span></h2>
+        </div>
 
-<h3>SkillSwap AI © 2026</h3>
+        <p style="color:#94A3B8; font-size:14px;">
+            The peer-to-peer knowledge exchange powered by artificial intelligence.
+        </p>
 
-<p>
+        <div>
+            <a href="register.html" class="register-btn">Get Started Free</a>
+        </div>
+    </div>
 
-Learn • Teach • Grow Together
-
-</p>
-
+    <div class="footer-copy">
+        SkillSwap AI © 2026 • Learn • Teach • Grow Together
+    </div>
 </footer>
 
 <script src="js/script.js"></script>

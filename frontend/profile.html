@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile | SkillSwap AI</title>
+    <title>My Profile | SkillSwap AI</title>
 
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/profile.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -17,17 +18,66 @@
     <!-- Sidebar -->
     <aside class="sidebar">
 
-        <h2>SkillSwap AI</h2>
+        <a href="dashboard.html" class="sidebar-logo">
+            <div class="logo-icon-box">⚡</div>
+            <div class="logo-text-box">
+                <h2>SkillSwap</h2>
+                <span class="ai-tag">AI Powered</span>
+            </div>
+        </a>
+
+        <div class="sidebar-menu-label">Navigation</div>
 
         <ul>
-            <li><a href="dashboard.html">🏠 Dashboard</a></li>
-            <li><a href="profile.html">👤 Profile</a></li>
-            <li><a href="matches.html">🤝 Matches</a></li>
-            <li><a href="booking.html">📅 Booking</a></li>
-            <li><a href="#">💬 Chat</a></li>
-            <li><a href="#">⚙ Settings</a></li>
-            <li><a href="login.html">🚪 Logout</a></li>
+            <li>
+                <a href="dashboard.html">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="matches.html">
+                    <span class="nav-icon">🤝</span>
+                    <span>AI Matches</span>
+                </a>
+            </li>
+            <li>
+                <a href="profile.html" class="active">
+                    <span class="nav-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="booking.html">
+                    <span class="nav-icon">📅</span>
+                    <span>Book Session</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html">
+                    <span class="nav-icon">🌐</span>
+                    <span>Home Page</span>
+                </a>
+            </li>
         </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user-card">
+                <img
+                    id="sidebarAvatar"
+                    src="images/profile.png"
+                    alt="User"
+                    class="sidebar-user-avatar"
+                    onerror="this.src='https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff'">
+                <div class="sidebar-user-info">
+                    <div id="sidebarUserName" class="sidebar-user-name">Member</div>
+                    <div class="sidebar-user-role">Student Peer</div>
+                </div>
+                <button onclick="logout()" class="sidebar-logout-btn" title="Sign Out">
+                    🚪
+                </button>
+            </div>
+        </div>
 
     </aside>
 
@@ -35,54 +85,156 @@
     <main class="main">
 
         <div class="topbar">
-            <h1>My Profile</h1>
+            <div class="topbar-left">
+                <h2>My Profile & Skills 👤</h2>
+                <p>Keep your skills and academic information updated to receive the most accurate AI matches</p>
+            </div>
+            <div class="topbar-right">
+                <a href="matches.html" class="btn-primary">
+                    🤝 View My Matches
+                </a>
+            </div>
         </div>
 
-        <div class="profile-card">
+        <div class="profile-layout-grid">
 
-            <img
-                id="profileImage"
-                src="images/profile.png"
-                alt="Profile Picture"
-                width="150">
+            <!-- Left Profile Card: Avatar & Summary -->
+            <div class="profile-avatar-card">
+                <div class="profile-img-container">
+                    <img
+                        id="profileImage"
+                        src="images/profile.png"
+                        alt="Profile Picture"
+                        onerror="this.src='https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff&size=200'">
+                    <label for="imageUpload" class="img-upload-badge" title="Change Photo">
+                        📷
+                    </label>
+                    <input
+                        type="file"
+                        id="imageUpload"
+                        accept="image/*"
+                        style="display:none;">
+                </div>
 
-            <br><br>
+                <h3 id="profileCardName" style="font-size:20px; font-weight:800; margin-top:16px;">Student Member</h3>
+                <p id="profileCardCollege" style="color:var(--text-secondary); font-size:13px; margin-top:4px;">University Peer</p>
 
-            <input
-                type="file"
-                id="imageUpload"
-                accept="image/*">
+                <div class="profile-badge-row">
+                    <span class="badge-pill">⚡ AI Match Active</span>
+                    <span class="badge-pill green">✓ Verified Peer</span>
+                </div>
 
-            <br><br>
+                <div class="profile-tip-box">
+                    <strong>💡 AI Matching Tip:</strong>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-top:4px; line-height:1.5;">
+                        Be descriptive! Write specific skills like <em>"React.js"</em> or <em>"PyTorch Deep Learning"</em> to get high semantic similarity scores.
+                    </p>
+                </div>
+            </div>
 
-            <input
-                type="text"
-                id="fullName"
-                placeholder="Full Name">
+            <!-- Right Profile Card: Form fields -->
+            <div class="profile-form-card">
 
-            <input
-                type="email"
-                id="email"
-                placeholder="Email Address">
+                <div class="section-title">
+                    <span>📌</span> Basic Information
+                </div>
 
-            <input
-                type="text"
-                id="phone"
-                placeholder="Phone Number">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name *</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="e.g., Alex Johnson">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="e.g., alex@university.edu"
+                            disabled>
+                    </div>
+                </div>
 
-            <input
-                type="text"
-                id="college"
-                placeholder="College Name">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input
+                            type="text"
+                            id="phone"
+                            placeholder="e.g., +1 555-0199">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="year">Year of Study</label>
+                        <input
+                            type="number"
+                            id="year"
+                            placeholder="e.g., 3"
+                            min="1"
+                            max="8">
+                    </div>
+                </div>
 
-            <input
-                type="text"
-                id="branch"
-                placeholder="Branch">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="college">College / University</label>
+                        <input
+                            type="text"
+                            id="college"
+                            placeholder="e.g., Stanford University">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="branch">Branch / Major</label>
+                        <input
+                            type="text"
+                            id="branch"
+                            placeholder="e.g., Computer Science">
+                    </div>
+                </div>
 
-            <button id="saveProfile">
-                Save Changes
-            </button>
+                <div class="section-title" style="margin-top:20px;">
+                    <span>🧠</span> AI Matching Skills
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="teachSkills">
+                        🎓 Skills You Can Teach
+                    </label>
+                    <input
+                        type="text"
+                        id="teachSkills"
+                        placeholder="e.g., Python, Machine Learning, Data Structures, Flask">
+                    <span class="form-help">Separate each skill with commas. Our neural network matches you with students looking for these skills.</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="learnSkills">
+                        📚 Skills You Want to Learn
+                    </label>
+                    <input
+                        type="text"
+                        id="learnSkills"
+                        placeholder="e.g., React.js, Frontend Development, UI/UX, Cloud AWS">
+                    <span class="form-help">Separate each skill with commas. You will be matched with mentors offering these or closely related topics.</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bio">About Me (Bio)</label>
+                    <textarea
+                        id="bio"
+                        rows="3"
+                        placeholder="Share a short bio, learning interests, and how you prefer to collaborate..."></textarea>
+                </div>
+
+                <div class="profile-actions-bar">
+                    <button id="saveProfile" class="btn-primary">
+                        💾 Save Changes
+                    </button>
+                    <span id="saveStatus" class="status-msg"></span>
+                </div>
+
+            </div>
 
         </div>
 
@@ -90,6 +242,7 @@
 
 </div>
 
+<script src="js/auth.js"></script>
 <script src="js/profile.js"></script>
 
 </body>

@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matches | SkillSwap AI</title>
+    <title>AI Skill Matches | SkillSwap AI</title>
 
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/matches.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -17,17 +18,66 @@
     <!-- Sidebar -->
     <aside class="sidebar">
 
-        <h2>SkillSwap AI</h2>
+        <a href="dashboard.html" class="sidebar-logo">
+            <div class="logo-icon-box">⚡</div>
+            <div class="logo-text-box">
+                <h2>SkillSwap</h2>
+                <span class="ai-tag">AI Powered</span>
+            </div>
+        </a>
+
+        <div class="sidebar-menu-label">Navigation</div>
 
         <ul>
-            <li><a href="dashboard.html">🏠 Dashboard</a></li>
-            <li><a href="profile.html">👤 Profile</a></li>
-            <li><a href="matches.html">🤝 Matches</a></li>
-            <li><a href="booking.html">📅 Booking</a></li>
-            <li><a href="#">💬 Chat</a></li>
-            <li><a href="#">⚙ Settings</a></li>
-            <li><a href="login.html">🚪 Logout</a></li>
+            <li>
+                <a href="dashboard.html">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="matches.html" class="active">
+                    <span class="nav-icon">🤝</span>
+                    <span>AI Matches</span>
+                </a>
+            </li>
+            <li>
+                <a href="profile.html">
+                    <span class="nav-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="booking.html">
+                    <span class="nav-icon">📅</span>
+                    <span>Book Session</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html">
+                    <span class="nav-icon">🌐</span>
+                    <span>Home Page</span>
+                </a>
+            </li>
         </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user-card">
+                <img
+                    id="sidebarAvatar"
+                    src="images/profile.png"
+                    alt="User"
+                    class="sidebar-user-avatar"
+                    onerror="this.src='https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff'">
+                <div class="sidebar-user-info">
+                    <div id="sidebarUserName" class="sidebar-user-name">Student Peer</div>
+                    <div class="sidebar-user-role">Member</div>
+                </div>
+                <button onclick="logout()" class="sidebar-logout-btn" title="Sign Out">
+                    🚪
+                </button>
+            </div>
+        </div>
 
     </aside>
 
@@ -35,87 +85,70 @@
     <main class="main">
 
         <div class="topbar">
-            <h1>Skill Matches</h1>
+            <div class="topbar-left">
+                <h2>AI Skill Matching Engine 🧠</h2>
+                <p>Bidirectional semantic matching using Sentence Transformers & Cosine Similarity</p>
+            </div>
+            <div class="topbar-right">
+                <button class="btn-outline" id="refreshBtn" onclick="fetchMatches()">
+                    🔄 Refresh Matches
+                </button>
+                <a href="profile.html" class="btn-primary">
+                    ✏️ Edit My Skills
+                </a>
+            </div>
         </div>
 
-        <!-- Search -->
-        <div class="search-box">
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search by name or skill...">
-
+        <!-- User Current Skills Banner -->
+        <div class="user-skills-banner" id="userSkillsBanner" style="display:none;">
+            <div class="skills-summary">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="label">📚 You Want to Learn:</span>
+                    <span id="bannerLearnSkills">Loading...</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                    <span class="label">🎓 You Can Teach:</span>
+                    <span id="bannerTeachSkills">Loading...</span>
+                </div>
+            </div>
+            <div>
+                <a href="profile.html" class="btn-outline" style="background:#FFFFFF; font-size:13px; padding:6px 14px;">
+                    Edit in Profile ✏️
+                </a>
+            </div>
         </div>
 
-        <h3>Total Matches: <span id="totalMatches">0</span></h3>
-
-        <!-- Match Cards -->
-
-        <div class="matches-container">
-
-            <div class="match-card">
-
-                <h2>Rahul Sharma</h2>
-
-                <p><strong>Skill:</strong> Java</p>
-
-                <p><strong>Experience:</strong> 3 Years</p>
-
-                <button class="profileBtn">View Profile</button>
-
-                <button class="bookBtn">Book Session</button>
-
+        <!-- Controls: Search & Count -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search recommended partners by name, college, or skills...">
             </div>
 
-            <div class="match-card">
-
-                <h2>Priya Reddy</h2>
-
-                <p><strong>Skill:</strong> Python</p>
-
-                <p><strong>Experience:</strong> 2 Years</p>
-
-                <button class="profileBtn">View Profile</button>
-
-                <button class="bookBtn">Book Session</button>
-
+            <div style="font-size:14px; color:var(--text-secondary); font-weight:600;">
+                Recommended Partners: <strong id="matchCount" style="color:var(--primary); font-size:16px;">0</strong>
             </div>
+        </div>
 
-            <div class="match-card">
-
-                <h2>Arjun Kumar</h2>
-
-                <p><strong>Skill:</strong> Web Development</p>
-
-                <p><strong>Experience:</strong> 4 Years</p>
-
-                <button class="profileBtn">View Profile</button>
-
-                <button class="bookBtn">Book Session</button>
-
+        <!-- Dynamic Matches Grid -->
+        <div id="matches-container" class="matches-grid">
+            <!-- Will be populated dynamically by matches.js -->
+            <div class="state-container">
+                <div class="spinner"></div>
+                <div class="state-title">Finding your best learning partners...</div>
+                <div class="state-desc">Comparing your skills and learning goals using AI semantic similarity embeddings.</div>
             </div>
-
-            <div class="match-card">
-
-                <h2>Sneha Patel</h2>
-
-                <p><strong>Skill:</strong> UI/UX Design</p>
-
-                <p><strong>Experience:</strong> 2 Years</p>
-
-                <button class="profileBtn">View Profile</button>
-
-                <button class="bookBtn">Book Session</button>
-
-            </div>
-
         </div>
 
     </main>
 
 </div>
 
+<script src="js/auth.js"></script>
 <script src="js/matches.js"></script>
 
 </body>
