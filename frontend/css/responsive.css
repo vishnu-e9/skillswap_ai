@@ -1,180 +1,125 @@
-/* =====================================
-   RESPONSIVE DESIGN
-   Mobile First
-===================================== */
+/* =========================================================
+   SKILLSWAP AI — MODERN RESPONSIVE MEDIA QUERIES
+   ========================================================= */
 
-/* ---------- Large Tablets ---------- */
-
-@media (max-width:1024px){
-
-.navbar{
-    padding:20px 30px;
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 16px 20px;
+    }
+    .sidebar-logo {
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+    }
+    .sidebar ul {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        gap: 6px;
+    }
+    .sidebar li {
+        flex-shrink: 0;
+    }
+    .sidebar-footer {
+        display: none;
+    }
+    .main {
+        padding: 24px 20px;
+    }
+    .dash-layout-grid,
+    .profile-layout-grid,
+    .booking-layout-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-.hero{
-    flex-direction:column;
-    text-align:center;
-    padding:60px 30px;
+@media (max-width: 768px) {
+    .navbar {
+        padding: 14px 18px;
+    }
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 18px;
+        margin: 20px auto;
+        gap: 32px;
+    }
+    .hero-left h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+    .hero-left p {
+        font-size: 15px;
+    }
+    .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .hero-cta-group button,
+    .hero-cta-group a {
+        text-align: center;
+        justify-content: center;
+    }
+    .hero-stats-row {
+        gap: 18px;
+    }
+    .stat-item strong {
+        font-size: 20px;
+    }
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 20px;
+    }
+    .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .auth-wrapper {
+        flex-direction: column;
+    }
+    .auth-banner {
+        width: 100%;
+        padding: 32px 20px;
+    }
+    .auth-banner h1 {
+        font-size: 28px;
+    }
+    .floating-cards-box {
+        display: none;
+    }
+    .auth-form-container {
+        width: 100%;
+        padding: 32px 20px;
+    }
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-.hero-left,
-.hero-right{
-    width:100%;
-}
-
-.profile-container{
-    flex-direction:column;
-}
-
-.sidebar{
-    width:220px;
-}
-
-}
-
-/* ---------- Tablets ---------- */
-
-@media (max-width:768px){
-
-/* Navbar */
-
-.navbar{
-    flex-direction:column;
-    gap:20px;
-}
-
-.nav-links{
-    flex-direction:column;
-    align-items:center;
-}
-
-/* Hero */
-
-.hero h1{
-    font-size:38px;
-}
-
-.hero p{
-    font-size:16px;
-}
-
-/* Login/Register */
-
-.login-container,
-.register-container{
-    flex-direction:column;
-    padding:20px;
-}
-
-.login-left,
-.register-left{
-    display:none;
-}
-
-.login-right,
-.register-right{
-    width:100%;
-}
-
-/* Dashboard */
-
-.container{
-    flex-direction:column;
-}
-
-.sidebar{
-    width:100%;
-    height:auto;
-}
-
-.main{
-    padding:20px;
-}
-
-.topbar{
-    flex-direction:column;
-    gap:15px;
-}
-
-.topbar input{
-    width:100%;
-}
-
-/* Cards */
-
-.cards,
-.stats,
-.match-grid{
-    grid-template-columns:1fr;
-}
-
-/* Tables */
-
-table{
-    display:block;
-    overflow-x:auto;
-    white-space:nowrap;
-}
-
-/* Booking */
-
-.booking-card{
-    width:100%;
-}
-
-/* Profile */
-
-.info-grid{
-    grid-template-columns:1fr;
-}
-
-}
-
-/* ---------- Mobile ---------- */
-
-@media (max-width:480px){
-
-.logo{
-    font-size:22px;
-}
-
-.hero h1{
-    font-size:30px;
-}
-
-.hero-buttons{
-    flex-direction:column;
-}
-
-button{
-    width:100%;
-}
-
-.search-box{
-    flex-direction:column;
-}
-
-.search-box input{
-    width:100%;
-}
-
-.match-card,
-.card,
-.booking-card{
-    padding:20px;
-}
-
-.profile-image{
-    width:100px;
-    height:100px;
-}
-
-.sidebar h2{
-    font-size:20px;
-}
-
-.welcome h1{
-    font-size:24px;
-}
-
+@media (max-width: 480px) {
+    .hero-left h1 {
+        font-size: 28px;
+    }
+    .dash-hero {
+        padding: 24px 18px;
+    }
+    .dash-hero h1 {
+        font-size: 22px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .category-chip {
+        width: 100%;
+        justify-content: center;
+    }
 }
